@@ -1,6 +1,6 @@
 <?php $pageTitle = 'Twin Cities Hoops | Find a court'; $courtPrototype = true; require __DIR__ . '/includes/header.php'; ?>
-<section class="hero"><p class="eyebrow">TWIN CITIES BASKETBALL</p><h1>Find your next court.</h1><p>Explore basketball courts across Minneapolis and Saint Paul.</p><div class="hero-actions"><a class="btn pri" href="#explore">Explore courts</a><button class="btn" id="loc">📍 My location</button><button class="btn" id="about">Design changes</button></div></section>
-<section id="explore" class="explore"><h2>Explore courts</h2><p class="sub">Explore real court listings. Account and reporting features are demonstrations.</p></section>
+<section class="hero"><p class="eyebrow">TWIN CITIES BASKETBALL</p><h1>Find your next court.</h1><p>Explore basketball courts across Minneapolis and Saint Paul.</p><div class="hero-actions"><a class="btn pri" href="#explore">Explore courts</a><button class="btn" id="loc">📍 My location</button></div></section>
+<section id="explore" class="explore"><h2>Explore courts</h2><p class="sub">Find free basketball courts. No account required. Favorites are saved on this browser.</p></section>
 <div class="bar">
   <input type="search" id="q" placeholder="Search by court, city, neighborhood or ZIP" aria-label="Search courts">
   <div class="chips" role="group" aria-label="Filters" id="chips"></div>
@@ -20,7 +20,7 @@
 <dialog id="dlg"></dialog>
 <div id="toast" class="hide" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="assets/js/courts.js"></script>
+<script src="assets/js/courts.js?v=guest1"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

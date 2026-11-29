@@ -2,6 +2,28 @@
 
 A small PHP-served map for basketball court records in Minneapolis and Saint Paul.
 
+## Admin dashboard
+
+`admin.php` provides database-backed administration for courts, court submissions, court issues, users, and crowd reports. Access requires an authenticated session (`$_SESSION['user_id']`) and a corresponding `users.role = 'admin'` account.
+
+The dashboard can:
+
+- View totals for courts, active courts, users, submissions, open issues, and crowd reports.
+- Activate or deactivate a court.
+- Approve or reject pending court submissions.
+- Change court issue status.
+- Review recent crowd reports.
+
+Admin actions use POST requests and CSRF session tokens. The dashboard does not expose database credentials and should be served only over HTTPS in production. An account cannot gain admin access solely by registering through the public interface unless an existing administrator changes its role directly in the database or an approved account-management feature is added.
+
+Add the optional audit table with:
+
+```sh
+mysql -u USER -p twin_cities_hoops < database/migrations/20261129_admin_audit_log.sql
+```
+
+This audit table is not currently written to by `admin.php`.
+
 ## Court data and verification
 
 The page queries OpenStreetMap (OSM) through Overpass for objects tagged `sport=basketball` in Minneapolis and Saint Paul. It displays the OSM object name, available address tags, coordinates, indoor/outdoor classification when tagged, `opening_hours`, and selected amenities or access-related tags when present. Missing values are labeled as not tagged; a missing tag does not mean that a court has no hours or amenities.

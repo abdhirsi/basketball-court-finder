@@ -13,6 +13,17 @@ Each listing links to its OSM record and the applicable official city park direc
 
 These official links let visitors cross-check a park listing, but the application does not automatically verify individual OSM records against the city websites. Listings can be incomplete or outdated; confirm court location, hours, access, amenities, and availability with the city before visiting.
 
+## Import courts into MySQL
+
+The CLI importer fetches current basketball-tagged objects for Minneapolis and Saint Paul from Overpass and inserts or refreshes them in the existing `courts` table. It maps OSM coordinates, address, city, indoor/outdoor type, fee, lighting, parking, toilets, opening hours, source URL, and the complete OSM tags. Missing OSM tags remain `NULL` or are labeled as not tagged by the application; the importer does not claim that OSM data has been verified by the cities. Re-running the importer updates rows by OSM object identity and does not delete database records absent from a later OSM response.
+
+1. Configure `includes/config.local.php` using `includes/config.example.php` (do not commit credentials).
+2. Create the tables with `mysql -u USER -p < database/schema.sql`.
+3. Add the OSM identity columns and unique key with `mysql -u USER -p twin_cities_hoops < database/migrations/20261129_add_osm_court_identity.sql`.
+4. Run `php database/import_courts.php` from the repository root. The PHP CLI needs PDO MySQL and outbound HTTPS access. Import is transactional; on failure its database changes are rolled back.
+
+The migration is intended to run once. Back up your database first, and check that any existing OSM object identities are not already duplicated before adding the unique key.
+
 ## Run locally
 
 Serve the repository with PHP, for example:
